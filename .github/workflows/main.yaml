@@ -74,6 +74,18 @@ jobs:
       cluster: dev-gcp
       resource: .nais/app-dev-etterlatte.yaml
     secrets: inherit
+  deploy-dev-gravferd:
+    name: Deploy to Dev gravferd
+    permissions:
+      contents: read
+      id-token: write
+    needs: [build]
+    uses: navikt/familie-baks-gha-workflows/.github/workflows/deploy.yaml@5cdff6fa2c5744285956365ac5756ea25e564c22 # main
+    with:
+      image: ${{ needs.build.outputs.image }}
+      cluster: dev-gcp
+      resource: .nais/app-dev-gravferd.yaml
+    secrets: inherit
   deploy-prod-teamfamilie:
     name: Deploy to Prod teamfamilie
     permissions:
