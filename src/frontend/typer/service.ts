@@ -10,6 +10,7 @@ export enum IServiceGruppe {
     EF = 'EF',
     BAKS = 'BAKS',
     ETTERLATTE = 'ETTERLATTE',
+    GRAVFERD = 'GRAVFERD',
 }
 
 export interface IOppfølgingstask {

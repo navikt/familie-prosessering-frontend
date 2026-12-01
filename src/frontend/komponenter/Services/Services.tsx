@@ -56,6 +56,7 @@ const gruppeTilTekst: Record<string, string> = {
     FELLES: 'Fellestjenester',
     BAKS: 'Barnetrygd og kontantstøtte',
     ETTERLATTE: 'Etterlatte',
+    GRAVFERD: 'Gravferd',
 };
 
 const ServiceGruppe: React.FC<{

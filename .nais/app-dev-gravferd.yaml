@@ -1,0 +1,50 @@
+apiVersion: nais.io/v1alpha1
+kind: Application
+metadata:
+  name: gravferd-prosessering
+  namespace: gravferd
+  labels:
+    team: gravferd
+spec:
+  image: {{ image }}
+  port: 8000
+  liveness:
+    path: /isAlive
+    initialDelay: 5
+  readiness:
+    path: /isReady
+    initialDelay: 5
+  replicas:
+    min: 1
+    max: 1
+    cpuThresholdPercentage: 50
+  ingresses:
+    - "https://gravferd-prosessering.intern.dev.nav.no"
+  azure:
+    application:
+      enabled: true
+      replyURLs:
+        - 'https://gravferd-prosessering.intern.dev.nav.no/auth/openid/callback'
+      claims:
+        groups:
+          - id: "d1afa9c1-cf0c-4bb4-bc78-7f508f87397b" # 0000-CA-Gravferd-Forvalter
+  accessPolicy:
+    inbound:
+      rules: []
+    outbound:
+      rules:
+        - application: gravferd-sak
+          namespace: gravferd
+  resources:
+    limits:
+      memory: 512Mi
+    requests:
+      memory: 256Mi
+      cpu: 20m
+  envFrom:
+    - secret: gravferd-prosessering
+  env:
+    - name: APP_VERSION
+      value: "{{ VERSION }}"
+    - name: ENV
+      value: dev

@@ -1,7 +1,7 @@
 import dotenv from 'dotenv';
 
 dotenv.config();
-export type Team = 'teamfamilie' | 'tilleggsstonader' | 'tilbake' | 'etterlatte';
+export type Team = 'teamfamilie' | 'tilleggsstonader' | 'tilbake' | 'etterlatte' | 'gravferd';
 
 interface Teamconfig {
     host: string;
@@ -13,6 +13,7 @@ const config: { [key in Team]: Teamconfig } = {
     tilleggsstonader: { team: 'tilleggsstonader', host: 'tilleggsstonader-prosessering' },
     tilbake: { team: 'tilbake', host: 'tilbakekreving-prosessering' },
     etterlatte: { team: 'etterlatte', host: 'etterlatte-prosessering' },
+    gravferd: { team: 'gravferd', host: 'gravferd-prosessering' },
 };
 
 const getTeamconfig = (): Teamconfig => {
@@ -22,6 +23,7 @@ const getTeamconfig = (): Teamconfig => {
         case 'tilbake':
         case 'etterlatte':
         case 'tilleggsstonader':
+        case 'gravferd':
             return config[team];
         default:
             throw Error(`Har ikke config for team=${team}`);
