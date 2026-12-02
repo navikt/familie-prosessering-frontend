@@ -13,7 +13,7 @@ importers:
     dependencies:
       '@nais/apm':
         specifier: 0.6.0
-        version: 0.6.0(@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0))(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)
+        version: 0.6.0(@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0))(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)
       '@navikt/aksel-icons':
         specifier: 8.11.0
         version: 8.11.0
@@ -69,8 +69,8 @@ importers:
         specifier: 19.2.6
         version: 19.2.6(react@19.2.6)
       react-router:
-        specifier: 7.18.4
-        version: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+        specifier: 7.18.5
+        version: 7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react-router-dom:
         specifier: 7.18.4
         version: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -956,6 +956,10 @@ packages:
     resolution: {integrity: sha512-9Kr/j4O16ISv8zBBhJoi4bXOYNTkFLOqSL3UDB0njXxCXNezjeyVrJyGOWtgfs/q2km1gwBcfH8q1yEGoMYunA==}
     engines: {node: '>=18'}
 
+  cookie@1.1.1:
+    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
+    engines: {node: '>=18'}
+
   copy-anything@3.0.5:
     resolution: {integrity: sha512-yCEafptTtb4bk7GLEQoM8KVJpxAfdBJYaXyzQEgQQQgYrZiDp8SJmGKlYza6CYjEDNstAdNdKA3UuoULlEbS6w==}
     engines: {node: '>=12.13'}
@@ -1240,6 +1244,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   import-in-the-middle@3.3.1:
@@ -1667,6 +1672,16 @@ packages:
       react-dom:
         optional: true
 
+  react-router@7.18.5:
+    resolution: {integrity: sha512-dTgvcXDOrLPrlLHrcZAqWveiK1hMSqN+rGAJzegP8HtmNkfRxOoshGWBNX3ZJ0cZjOHkRdlUJtaIhZMLLyGyPw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+
   react@19.2.6:
     resolution: {integrity: sha512-sfWGGfavi0xr8Pg0sVsyHMAOziVYKgPLNrS7ig+ivMNb3wbCBw3KxtflsGBAwD3gYQlE/AEZsTLgToRrSCjb0Q==}
     engines: {node: '>=0.10.0'}
@@ -1738,6 +1753,9 @@ packages:
 
   set-cookie-parser@2.7.1:
     resolution: {integrity: sha512-IOc8uWeOZgnb3ptbCURJWNjWUPcO3ZnTTdzsurqERrP6nPyv+paC55vJM0LpOlT2ne+Ix+9+CRG1MNLlyZ4GjQ==}
+
+  set-cookie-parser@2.7.3:
+    resolution: {integrity: sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==}
 
   setprototypeof@1.2.0:
     resolution: {integrity: sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==}
@@ -2068,7 +2086,7 @@ snapshots:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/otlp-transformer': 0.219.0(@opentelemetry/api@1.9.1)
 
-  '@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)':
+  '@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)':
     dependencies:
       '@grafana/faro-web-sdk': 2.11.0
       '@grafana/faro-web-tracing': 2.11.0(supports-color@7.2.0)
@@ -2076,7 +2094,7 @@ snapshots:
       react: 19.2.6
     optionalDependencies:
       react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react-router: 7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react-router-dom: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
     transitivePeerDependencies:
       - supports-color
@@ -2165,9 +2183,9 @@ snapshots:
       - encoding
       - supports-color
 
-  '@nais/apm@0.6.0(@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0))(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)':
+  '@nais/apm@0.6.0(@grafana/faro-react@2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0))(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)':
     dependencies:
-      '@grafana/faro-react': 2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)
+      '@grafana/faro-react': 2.11.0(react-dom@19.2.6(react@19.2.6))(react-router-dom@7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6))(react@19.2.6)(supports-color@7.2.0)
       '@grafana/faro-web-sdk': 2.8.2
       '@grafana/faro-web-tracing': 2.8.2(supports-color@7.2.0)
       '@grafana/rrweb': 2.0.0-grafana.2
@@ -2175,7 +2193,7 @@ snapshots:
       fflate: 0.8.3
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
-      react-router: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      react-router: 7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       react-router-dom: 7.18.4(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
     transitivePeerDependencies:
       - supports-color
@@ -2837,6 +2855,8 @@ snapshots:
 
   cookie@1.0.2: {}
 
+  cookie@1.1.1: {}
+
   copy-anything@3.0.5:
     dependencies:
       is-what: 4.1.16
@@ -3494,6 +3514,14 @@ snapshots:
     optionalDependencies:
       react-dom: 19.2.6(react@19.2.6)
 
+  react-router@7.18.5(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+    dependencies:
+      cookie: 1.1.1
+      react: 19.2.6
+      set-cookie-parser: 2.7.3
+    optionalDependencies:
+      react-dom: 19.2.6(react@19.2.6)
+
   react@19.2.6: {}
 
   readable-stream@3.6.2:
@@ -3602,6 +3630,8 @@ snapshots:
       - supports-color
 
   set-cookie-parser@2.7.1: {}
+
+  set-cookie-parser@2.7.3: {}
 
   setprototypeof@1.2.0: {}
 
