@@ -11,6 +11,7 @@ on:
           - tilleggsstonader
           - tilbake
           - etterlatte
+          - gravferd
       skip-tests:
         description: 'Skip tests?'
         default: false

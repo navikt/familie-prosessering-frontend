@@ -7,7 +7,7 @@ export interface IService {
     displayName: string;
     proxyPath: string;
     id: string;
-    gruppe: 'EF' | 'BAKS' | 'FELLES' | 'ETTERLATTE';
+    gruppe: 'EF' | 'BAKS' | 'FELLES' | 'ETTERLATTE' | 'GRAVFERD';
     proxyUrl: string;
 }
 
@@ -26,6 +26,7 @@ interface ProxyUrls {
     tilleggsstonader_søknad: string;
     tilleggsstonader_klage: string;
     gjenlevende_sak: string;
+    gravferd_sak: string;
 }
 
 let proxyUrls: ProxyUrls;
@@ -46,6 +47,7 @@ if (process.env.ENV === 'local') {
         tilleggsstonader_søknad: 'http://localhost:8001',
         tilleggsstonader_klage: 'http://localhost:8090',
         gjenlevende_sak: 'http://localhost:8033',
+        gravferd_sak: 'http://localhost:8091',
     };
 } else if (process.env.ENV === 'lokalt-mot-preprod') {
     proxyUrls = {
@@ -63,6 +65,7 @@ if (process.env.ENV === 'local') {
         tilleggsstonader_søknad: 'https://tilleggsstonader-soknad-api.intern.dev.nav.no', // familie-prosessering-lokalt må legges til under inbound access policy i app-dev-gcp.yaml
         tilleggsstonader_klage: 'https://tilleggsstonader-klage.intern.dev.nav.no', // familie-prosessering-lokalt må legges til under inbound access policy i app-dev-gcp.yaml
         gjenlevende_sak: 'https://gjenlevende-bs-sak.intern.dev.nav.no', // familie-prosessering-lokalt må legges til under inbound access policy i app-dev-gcp.yaml
+        gravferd_sak: 'https://gravferd-sak.intern.dev.nav.no', // familie-prosessering-lokalt må legges til under inbound access policy i app-dev-gcp.yaml
     };
 } else {
     proxyUrls = {
@@ -80,6 +83,7 @@ if (process.env.ENV === 'local') {
         tilleggsstonader_søknad: 'http://tilleggsstonader-soknad-api',
         tilleggsstonader_klage: 'http://tilleggsstonader-klage',
         gjenlevende_sak: `http://gjenlevende-bs-sak`,
+        gravferd_sak: 'http://gravferd-sak',
     };
 }
 
@@ -269,6 +273,17 @@ export const serviceConfig: { [key in Team]: IService[] } = {
             proxyPath: '/familie-klage/api',
             proxyUrl: proxyUrls.klage,
             teamname: 'teamfamilie',
+        },
+    ],
+    gravferd: [
+        {
+            cluster: 'gcp',
+            displayName: 'Gravferd sak',
+            id: 'gravferd-sak',
+            gruppe: 'GRAVFERD',
+            proxyPath: '/gravferd-sak/api',
+            proxyUrl: proxyUrls.gravferd_sak,
+            teamname: 'gravferd',
         },
     ],
 };
